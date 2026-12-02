@@ -21,4 +21,8 @@ public interface TaGuardiaoComunidadeRepository extends JpaRepository<TaGuardiao
     List<TaGuardiaoComunidade> findByTbComunidade_IdtComunidadeOrderByTbGuardiao_NmeGuardiaoAsc(Long codComunidade);
 
     Page<TaGuardiaoComunidade> findAll(Pageable pageable);
+
+    boolean existsByTbGuardiao_IdtGuardiao(Long codGuardiao);
+
+    boolean existsByTbComunidade_IdtComunidade(Long codComunidade);
 }

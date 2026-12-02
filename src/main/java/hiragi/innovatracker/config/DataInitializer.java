@@ -72,7 +72,7 @@ public class DataInitializer implements ApplicationRunner {
         if (guardiaoRepository.count() == 0 && comunidadeRepository.count() == 0) {
             TbGuardiao g1 = guardiaoRepository.save(TbGuardiao.builder()
                     .nmeGuardiao("Maria das Dores Silva")
-                    .cpfGuardiao("12345678901")
+                    .cpfGuardiao("52998224725")
                     .emlGuardiao("maria.silva@sementescrioulas.org.br")
                     .dtaNascimentoGuardiao(LocalDate.of(1972, 5, 14))
                     .dscPropriedadeGuardiao("Sítio Boa Esperança - Gleba 04")

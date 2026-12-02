@@ -2,6 +2,7 @@ package hiragi.innovatracker.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -57,14 +58,7 @@ public class TbVariedadeSemente {
     @Column(name = "flg_ativa_variedade_semente", nullable = false)
     private Boolean flgAtivaVariedadeSemente = true;
 
-    @Builder.Default
-    @Column(name = "dtt_criacao_variedade_semente", nullable = false, insertable = false, updatable = false)
-    private LocalDateTime dttCriacaoVariedadeSemente = LocalDateTime.now();
-
-    @PrePersist
-    public void prePersist() {
-        if (this.dttCriacaoVariedadeSemente == null) {
-            this.dttCriacaoVariedadeSemente = java.time.LocalDateTime.now();
-        }
-    }
+    @CreationTimestamp
+    @Column(name = "dtt_criacao_variedade_semente", nullable = false, updatable = false)
+    private LocalDateTime dttCriacaoVariedadeSemente;
 }

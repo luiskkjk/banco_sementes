@@ -2,6 +2,7 @@ package hiragi.innovatracker.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -47,14 +48,7 @@ public class TbGuardiao {
     @Column(name = "flg_ativo_guardiao", nullable = false)
     private Boolean flgAtivoGuardiao = true;
 
-    @Builder.Default
-    @Column(name = "dtt_criacao_guardiao", nullable = false, insertable = false, updatable = false)
-    private LocalDateTime dttCriacaoGuardiao = LocalDateTime.now();
-
-    @PrePersist
-    public void prePersist() {
-        if (this.dttCriacaoGuardiao == null) {
-            this.dttCriacaoGuardiao = java.time.LocalDateTime.now();
-        }
-    }
+    @CreationTimestamp
+    @Column(name = "dtt_criacao_guardiao", nullable = false, updatable = false)
+    private LocalDateTime dttCriacaoGuardiao;
 }

@@ -3,6 +3,7 @@ package hiragi.innovatracker.exception;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.access.AccessDeniedException;
@@ -58,6 +59,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ProblemDetail handleTypeMismatch(MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
         String msg = "Valor inválido para o parâmetro '%s': %s".formatted(ex.getName(), ex.getValue());
+        return buildProblem(HttpStatus.BAD_REQUEST, "Parâmetro inválido", msg, request, "invalid-parameter");
+    }
+
+    // 400 - ?sort= com campo que não existe
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ProblemDetail handlePropertyReference(PropertyReferenceException ex, HttpServletRequest request) {
+        String msg = "Campo de ordenação inválido: '%s'".formatted(ex.getPropertyName());
         return buildProblem(HttpStatus.BAD_REQUEST, "Parâmetro inválido", msg, request, "invalid-parameter");
     }
 
