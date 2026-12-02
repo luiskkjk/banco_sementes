@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
         name = "tb_variedade_semente",
         schema = "bs",
         uniqueConstraints = {
-                @UniqueConstraint(name = "uk_variedade_semente_nme_popular", columnNames = {"nme_popular_variedade_semente"})
+                @UniqueConstraint(name = "uk_variedade_semente_nme_popular_variedade_semente", columnNames = {"nme_popular_variedade_semente"})
         }
 )
 public class TbVariedadeSemente {

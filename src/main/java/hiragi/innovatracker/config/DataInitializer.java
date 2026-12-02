@@ -9,6 +9,7 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Slf4j
@@ -93,6 +94,8 @@ public class DataInitializer implements ApplicationRunner {
                     .nmeMunicipioComunidade("Brazlândia")
                     .sglUfComunidade("DF")
                     .dscBiomaComunidade("Cerrado")
+                    .vlrLatitudeComunidade(new BigDecimal("-15.670000"))
+                    .vlrLongitudeComunidade(new BigDecimal("-48.200000"))
                     .build());
 
             TbComunidade c2 = comunidadeRepository.save(TbComunidade.builder()
@@ -100,6 +103,8 @@ public class DataInitializer implements ApplicationRunner {
                     .nmeMunicipioComunidade("Cavalcante")
                     .sglUfComunidade("GO")
                     .dscBiomaComunidade("Cerrado")
+                    .vlrLatitudeComunidade(new BigDecimal("-13.800000"))
+                    .vlrLongitudeComunidade(new BigDecimal("-47.460000"))
                     .build());
 
             guardiaoComunidadeRepository.save(TaGuardiaoComunidade.builder()

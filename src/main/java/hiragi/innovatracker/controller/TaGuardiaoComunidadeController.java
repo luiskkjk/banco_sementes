@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -31,7 +32,7 @@ public class TaGuardiaoComunidadeController {
     @Operation(summary = "Listar vínculos guardião-comunidade paginados")
     @GetMapping
     public ResponseEntity<Page<GuardiaoComunidadeResponseDTO>> listar(
-            @PageableDefault(size = 20, sort = "dtaVinculoComunidade", direction = Sort.Direction.DESC)
+            @ParameterObject @PageableDefault(size = 20, sort = "dtaVinculoComunidade", direction = Sort.Direction.DESC)
             Pageable pageable) {
         return ResponseEntity.ok(service.listar(pageable));
     }

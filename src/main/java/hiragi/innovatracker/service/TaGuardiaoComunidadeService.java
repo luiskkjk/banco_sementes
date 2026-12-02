@@ -4,6 +4,7 @@ import hiragi.innovatracker.dto.GuardiaoComunidadeRequestDTO;
 import hiragi.innovatracker.dto.GuardiaoComunidadeResponseDTO;
 import hiragi.innovatracker.exception.BusinessException;
 import hiragi.innovatracker.exception.ResourceNotFoundException;
+import hiragi.innovatracker.mapper.GuardiaoComunidadeMapper;
 import hiragi.innovatracker.model.TaGuardiaoComunidade;
 import hiragi.innovatracker.model.TbComunidade;
 import hiragi.innovatracker.model.TbGuardiao;
@@ -27,15 +28,16 @@ public class TaGuardiaoComunidadeService {
     private final TaGuardiaoComunidadeRepository repository;
     private final TbGuardiaoRepository guardiaoRepository;
     private final TbComunidadeRepository comunidadeRepository;
+    private final GuardiaoComunidadeMapper mapper;
 
     @Transactional(readOnly = true)
     public Page<GuardiaoComunidadeResponseDTO> listar(Pageable pageable) {
-        return repository.findAll(pageable).map(GuardiaoComunidadeResponseDTO::from);
+        return repository.findAll(pageable).map(mapper::paraResposta);
     }
 
     @Transactional(readOnly = true)
     public GuardiaoComunidadeResponseDTO buscarPorId(Long id) {
-        return GuardiaoComunidadeResponseDTO.from(obterEntidade(id));
+        return mapper.paraResposta(obterEntidade(id));
     }
 
     @Transactional(readOnly = true)
@@ -45,7 +47,7 @@ public class TaGuardiaoComunidadeService {
         }
         return repository.findByTbGuardiao_IdtGuardiaoOrderByDtaVinculoComunidadeDesc(codGuardiao)
                 .stream()
-                .map(GuardiaoComunidadeResponseDTO::from)
+                .map(mapper::paraResposta)
                 .toList();
     }
 
@@ -56,7 +58,7 @@ public class TaGuardiaoComunidadeService {
         }
         return repository.findByTbComunidade_IdtComunidadeOrderByTbGuardiao_NmeGuardiaoAsc(codComunidade)
                 .stream()
-                .map(GuardiaoComunidadeResponseDTO::from)
+                .map(mapper::paraResposta)
                 .toList();
     }
 
@@ -76,20 +78,11 @@ public class TaGuardiaoComunidadeService {
                             .formatted(guardiao.getNmeGuardiao(), comunidade.getNmeComunidade()));
         }
 
-        TaGuardiaoComunidade vinculo = TaGuardiaoComunidade.builder()
-                .tbGuardiao(guardiao)
-                .tbComunidade(comunidade)
-                .dscPapelComunidade(normalizar(request.dscPapelComunidade()))
-                .dtaVinculoComunidade(request.dtaVinculoComunidade())
-                .flgAtivoVinculo(request.flgAtivoVinculo() != null ? request.flgAtivoVinculo() : true)
-                .obsVinculoComunidade(normalizarOpcional(request.obsVinculoComunidade()))
-                .build();
-
-        TaGuardiaoComunidade salvo = repository.save(vinculo);
+        TaGuardiaoComunidade salvo = repository.save(mapper.paraEntidade(request, guardiao, comunidade));
         log.info("Vínculo guardião-comunidade criado: idt={}, guardiao={}, comunidade={}",
                 salvo.getIdtGuardiaoComunidade(), guardiao.getIdtGuardiao(), comunidade.getIdtComunidade());
 
-        return GuardiaoComunidadeResponseDTO.from(salvo);
+        return mapper.paraResposta(salvo);
     }
 
     @Transactional
@@ -107,17 +100,17 @@ public class TaGuardiaoComunidadeService {
                                     .formatted(guardiao.getNmeGuardiao(), comunidade.getNmeComunidade()));
                 });
 
-        vinculo.setTbGuardiao(guardiao);
-        vinculo.setTbComunidade(comunidade);
-        vinculo.setDscPapelComunidade(normalizar(request.dscPapelComunidade()));
-        vinculo.setDtaVinculoComunidade(request.dtaVinculoComunidade());
+        mapper.atualizar(vinculo, request, guardiao, comunidade);
         if (request.flgAtivoVinculo() != null) {
             vinculo.setFlgAtivoVinculo(request.flgAtivoVinculo());
         }
-        vinculo.setObsVinculoComunidade(normalizarOpcional(request.obsVinculoComunidade()));
+        // um guardião inativo não pode ter vínculo ativo (inativá-lo já inativa os vínculos dele)
+        if (Boolean.TRUE.equals(vinculo.getFlgAtivoVinculo()) && Boolean.FALSE.equals(guardiao.getFlgAtivoGuardiao())) {
+            throw new BusinessException("Não é possível manter ativo o vínculo de um guardião inativo.");
+        }
 
         log.info("Vínculo guardião-comunidade atualizado: idt={}", id);
-        return GuardiaoComunidadeResponseDTO.from(repository.save(vinculo));
+        return mapper.paraResposta(repository.save(vinculo));
     }
 
     @Transactional
@@ -145,11 +138,4 @@ public class TaGuardiaoComunidadeService {
                         "Comunidade não encontrada para o id: " + id));
     }
 
-    private String normalizar(String valor) {
-        return valor == null ? "" : valor.trim();
-    }
-
-    private String normalizarOpcional(String valor) {
-        return (valor == null || valor.isBlank()) ? null : valor.trim();
-    }
 }

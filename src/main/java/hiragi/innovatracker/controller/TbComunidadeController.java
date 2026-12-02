@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -33,7 +34,7 @@ public class TbComunidadeController {
     public ResponseEntity<Page<ComunidadeResponseDTO>> listar(
             @Parameter(description = "Trecho do nome", example = "assent") @RequestParam(required = false) String nome,
             @Parameter(description = "Sigla da UF", example = "DF") @RequestParam(required = false) String uf,
-            @PageableDefault(size = 20, sort = "nmeComunidade", direction = Sort.Direction.ASC)
+            @ParameterObject @PageableDefault(size = 20, sort = "nmeComunidade", direction = Sort.Direction.ASC)
             Pageable pageable) {
         return ResponseEntity.ok(service.listar(nome, uf, pageable));
     }

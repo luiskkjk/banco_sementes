@@ -3,6 +3,8 @@ package hiragi.innovatracker.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -35,4 +37,10 @@ public class TbComunidade {
 
     @Column(name = "dsc_bioma_comunidade", nullable = false, length = 60)
     private String dscBiomaComunidade;
+
+    @Column(name = "vlr_latitude_comunidade", precision = 9, scale = 6)
+    private BigDecimal vlrLatitudeComunidade;
+
+    @Column(name = "vlr_longitude_comunidade", precision = 9, scale = 6)
+    private BigDecimal vlrLongitudeComunidade;
 }

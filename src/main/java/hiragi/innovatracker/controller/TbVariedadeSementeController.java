@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -31,7 +32,7 @@ public class TbVariedadeSementeController {
     @Operation(summary = "Listar variedades de semente paginadas")
     @GetMapping
     public ResponseEntity<Page<VariedadeSementeResponseDTO>> listar(
-            @PageableDefault(size = 20, sort = "nmePopularVariedadeSemente", direction = Sort.Direction.ASC)
+            @ParameterObject @PageableDefault(size = 20, sort = "nmePopularVariedadeSemente", direction = Sort.Direction.ASC)
             Pageable pageable) {
         return ResponseEntity.ok(service.listar(pageable));
     }
@@ -43,9 +44,10 @@ public class TbVariedadeSementeController {
             @Parameter(description = "Tipo de solo") @RequestParam(required = false) String solo,
             @Parameter(description = "Clima ou bioma") @RequestParam(required = false) String clima,
             @Parameter(description = "ID da categoria de semente") @RequestParam(required = false) Long codCategoria,
-            @PageableDefault(size = 20, sort = "nmePopularVariedadeSemente", direction = Sort.Direction.ASC)
+            @Parameter(description = "Somente variedades ativas (true) ou inativas (false)") @RequestParam(required = false) Boolean ativa,
+            @ParameterObject @PageableDefault(size = 20, sort = "nmePopularVariedadeSemente", direction = Sort.Direction.ASC)
             Pageable pageable) {
-        return ResponseEntity.ok(service.pesquisar(nome, solo, clima, codCategoria, pageable));
+        return ResponseEntity.ok(service.pesquisar(nome, solo, clima, codCategoria, ativa, pageable));
     }
 
     @Operation(summary = "Buscar variedade de semente por ID")

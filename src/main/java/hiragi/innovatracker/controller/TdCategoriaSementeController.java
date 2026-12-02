@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -32,7 +33,7 @@ public class TdCategoriaSementeController {
     @Operation(summary = "Listar categorias de semente paginadas")
     @GetMapping
     public ResponseEntity<Page<CategoriaSementeResponseDTO>> listar(
-            @PageableDefault(size = 20, sort = "nmeCategoriaSemente", direction = Sort.Direction.ASC)
+            @ParameterObject @PageableDefault(size = 20, sort = "nmeCategoriaSemente", direction = Sort.Direction.ASC)
             Pageable pageable) {
         return ResponseEntity.ok(service.listar(pageable));
     }
