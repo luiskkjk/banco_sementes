@@ -37,7 +37,3 @@ Swagger: http://localhost:7777/swagger-ui.html
 - **Validação e tratamento de exceções**: Bean Validation (`@Cpf`, `@CoordenadasCompletas`, faixa de coordenadas do Brasil, UF, bioma) e `exception/GlobalExceptionHandler` (RFC 9457 Problem Details).
 - **Recursos Java modernos**: virtual threads, records, `sealed class DominioException` + `switch` com pattern matching.
 - **Endpoints paginados e busca dinâmica** (solo/clima/nome/categoria/ativa) via JPA `Specification`: `GET /api/variedades-semente/pesquisa`.
-
-## Limitações
-- Endpoints `/api/**` estão abertos (`permitAll`); as classes JWT existem, mas não há endpoint de login.
-- Este código foi alterado sem poder compilar no ambiente de geração: rode `./mvnw clean verify` e corrija eventuais ajustes de import.
